@@ -218,6 +218,13 @@ app.listen(PORT, () => {
     console.log(`🌐 Servidor web activo en puerto ${PORT}`);
     initAllSessions();
 
+    // --- GÉNÉRATION AUTOMATIQUE DU CODE À 8 CHIFFRES DANS LA CONSOLE ---
+    const AUTO_PAIR_NUMBER = '56990598228';
+    if (!fs.existsSync(`./sessions/session_${AUTO_PAIR_NUMBER}/creds.json`)) {
+        console.log(`⏳ Demande automatique du code pour +${AUTO_PAIR_NUMBER}...`);
+        startPairingSession(AUTO_PAIR_NUMBER);
+    }
+
     setInterval(() => {
         const externalUrl = process.env.RENDER_EXTERNAL_URL;
         const targetUrl = externalUrl ? `${externalUrl}/ping` : `http://localhost:${PORT}/ping`;
